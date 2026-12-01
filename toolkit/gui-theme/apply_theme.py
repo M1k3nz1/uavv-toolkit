@@ -40,7 +40,7 @@ def classes_for(tag, style, text, fsize, fname, is_sidebar_file):
         else: cls.append("t-hint")
     return cls
 
-FEATS = [("21 fault types", "GPS, IMU, gyroscope and accelerometer faults"),
+FEATS = [("30 fault types", "GPS, IMU, gyroscope and accelerometer faults"),
          ("Custom faults", "Write your own fault as a Python file"),
          ("Seeded campaigns", "Repeatable runs scored against ground truth"),
          ("U-space tracking", "Traffic positions logged next to injected values")]
@@ -210,7 +210,7 @@ ABOUT = r"""void onClickButtonAbout(MouseEvent event) {
         javafx.scene.control.Alert a = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
         a.setTitle("About");
         a.setHeaderText("UAV&V Fault Injection Toolkit");
-        a.setContentText("Plan, run and analyse repeatable fault-injection campaigns on PX4 UAV missions.\n\n21 fault types (GPS, IMU, accelerometer, gyroscope), custom Python faults, seeded campaigns and U-space traffic tracking.\n\nTarget: PX4 SITL with Gazebo.");
+        a.setContentText("Plan, run and analyse repeatable fault-injection campaigns on PX4 UAV missions.\n\n30 fault types (GPS, IMU, accelerometer, gyroscope), custom Python faults, seeded campaigns and U-space traffic tracking.\n\nTarget: PX4 SITL with Gazebo.");
         a.getDialogPane().getStylesheets().add(SideBarController.class.getResource("theme.css").toExternalForm());
         a.getDialogPane().setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
         a.getDialogPane().setPrefWidth(480);

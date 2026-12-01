@@ -23,7 +23,7 @@ Further documents: [DEPLOYMENT.md](DEPLOYMENT.md), [FAULT_CATALOGUE.md](FAULT_CA
 
 ## Graphical controller
 The Java controller walks a user through four steps: choose the flight controller (PX4 SITL), add UAV models with their missions and the
-Gazebo world, configure the injection (target, mission type, one of 21 predefined faults or a user-defined Python fault, parameters and
+Gazebo world, configure the injection (target, mission type, one of 30 predefined fault types (23 GPS, 7 inertial) or a user-defined Python fault, parameters and
 injection window), and review and generate the campaign. Execution, test campaigns and campaign import are reached from the home page.
 Screenshots and a 20 s silent walkthrough are in [docs/gui](docs/gui/README.md); the walkthrough is assembled from screenshots and does not show a flight.
 
@@ -38,7 +38,7 @@ Screenshots and a 20 s silent walkthrough are in [docs/gui](docs/gui/README.md);
 
 ## Gazebo
 `gazebo/gz_setup.sh` builds the patched tree inside the `px4io/px4-dev-simulation-focal` image; `gazebo/campaign_gz.py N` runs the
-Gazebo replication; `gazebo/compare_gz.py` compares it with the jMAVSim campaign (the paper's RQ5).
+Gazebo replication; `gazebo/compare_gz.py` compares it with the jMAVSim campaign (the paper's RQ5), scoring each flight against the raw simulator GPS position stored in the ULog (the raw logs are not included).
 
 ## Known limitations
 - The injector reads the fault file from a hard-coded absolute path and the seed only labels a repetition; it does not replay injected values.

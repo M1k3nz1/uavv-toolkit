@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Compare the Gazebo replication with the jMAVSim campaign, using the SAME scoring code (analyze.py).
 usage: python3 compare_gz.py            (paths default to the VM layout; override with --jm/--gz)
-Writes: results/compare_gz_trials.csv, results/compare_gz.txt, results/compare_gz.tex under the Gazebo folder."""
+Writes: results/compare_gz_ulog_trials.csv, results/compare_gz_ulog.txt, results/compare_gz_ulog.tex under the Gazebo folder."""
 import sys, os, json, glob, math, argparse, importlib.util
+sys.path.insert(0, os.path.expanduser('~/Drone_Sec/uavv-resubmission/experiments'))
+import analyze2 as a2
 ap = argparse.ArgumentParser()
-ap.add_argument('--jm', default=os.path.expanduser('/opt/uavv'))
+ap.add_argument('--jm', default=os.path.expanduser('~/Drone_Sec/uavv-resubmission'))
 ap.add_argument('--gz', default=os.path.expanduser('~/uavv_gazebo'))
 a = ap.parse_args()
 spec = importlib.util.spec_from_file_location('an', a.jm + '/experiments/analyze.py')
@@ -15,11 +17,11 @@ OK = ('disarmed', 'timeout')
 def load(root, c, first=None):
     T, bad = [], 0
     for d in sorted(glob.glob('%s/results/gps/%s/seed*' % (root, c))):
-        if not (os.path.exists(d + '/meta.json') and os.path.exists(d + '/telemetry.jsonl')):
+        if not (os.path.exists(d + '/meta.json') and os.path.exists(d + '/flight.ulg')):
             continue
         if first and int(d[-3:]) > first:
             continue
-        t = an.trial(d); t['seed'] = int(d[-3:])
+        t = a2.trial(d); t['seed'] = int(d[-3:])
         if t['reason'] not in OK:
             bad += 1
         T.append(t)
@@ -83,8 +85,8 @@ out.append('Outcome class identical for every fault: %s' % ('YES' if same_all el
 if infra:
     out.append('WARNING: trials that ended for an infrastructure reason (not disarmed/timeout): ' + ', '.join('%s jM=%d gz=%d' % x for x in infra))
 os.makedirs(a.gz + '/results', exist_ok=True)
-open(a.gz + '/results/compare_gz.txt', 'w').write('\n'.join(out) + '\n')
-open(a.gz + '/results/compare_gz.tex', 'w').write('\n'.join(tex) + '\n')
-open(a.gz + '/results/compare_gz_trials.csv', 'w').write('\n'.join(csv) + '\n')
+open(a.gz + '/results/compare_gz_ulog.txt', 'w').write('\n'.join(out) + '\n')
+open(a.gz + '/results/compare_gz_ulog.tex', 'w').write('\n'.join(tex) + '\n')
+open(a.gz + '/results/compare_gz_ulog_trials.csv', 'w').write('\n'.join(csv) + '\n')
 print('\n'.join(out))
-print('\nwritten: compare_gz.txt, compare_gz.tex, compare_gz_trials.csv in', a.gz + '/results')
+print('\nwritten: compare_gz_ulog.txt, compare_gz_ulog.tex, compare_gz_ulog_trials.csv in', a.gz + '/results')
