@@ -1,5 +1,5 @@
 DroneIP = 127.0.0.1:14540
-MissionPath = /home/user/DronekitScript/DEI_2.plan
+MissionPath = /home/user/DronekitScript/mission_a.plan
 InjectionType = Time
 InjectionTimeStart = 90
 InjectionTimeEnd = 96
